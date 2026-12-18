@@ -179,19 +179,36 @@ catalog.appendChild(card);
 });
 }
 
+
 function showDetails(s){
 document.getElementById("dname").textContent=s.name;
-document.getElementById("dinfo").innerHTML=
-`<p>${s.description}</p>
+
+document.getElementById("dinfo").innerHTML=`
+<h3 style="color:var(--gold)">කතා මාලාවේ හැඳින්වීම</h3>
+<p>${s.description}</p>
+<hr>
 <p>📅 වර්ෂය: ${s.year}</p>
+<p>🎭 වර්ගය: ${s.genre}</p>
+<p>🎬 නිර්මාණකරු: ${s.creator}</p>
+<p>⭐ ප්‍රධාන නළු නිළියන්: ${s.cast}</p>
+<hr>
+<h3 style="color:var(--gold)">කතා මාලාවේ විස්තර</h3>
 <p>📚 සීසන් ගණන: ${s.seasons}</p>
-<p>🎞️ එපිසෝඩ් ගණන: ${s.episodes}</p>
+<p>🎞️ කොටස් ගණන: ${s.episodes}</p>
 <p>📀 DVD ගණන: ${s.dvd}</p>
 <p>💾 එක් සීසන් එකක ප්‍රමාණය: ${s.size}</p>
-<p>⭐ ලබාගත හැකි Quality: ${s.quality}</p>`;
-document.getElementById("orderButton").onclick=()=>{document.getElementById("details").close();openOrder(s.name);};
+<p>⭐ ලබාගත හැකි Quality: ${s.quality}</p>
+<p style="color:var(--gold)">සිංහල උපසිරැසි සහිතව ලබාගත හැකිය.</p>
+`;
+
+document.getElementById("orderButton").onclick=()=>{
+document.getElementById("details").close();
+openOrder(s.name);
+};
+
 document.getElementById("details").showModal();
 }
+
 
 function searchSeries(){
 const q=document.getElementById("search").value.toLowerCase();
