@@ -246,28 +246,6 @@ const supabaseClient = window.supabase.createClient(
 console.log("Supabase connected");
 </script>
 
-<script>
-document.getElementById("adminLoginButton").addEventListener("click", async function () {
-  const email = document.getElementById("adminEmail").value.trim();
-  const password = document.getElementById("adminPassword").value;
-  const message = document.getElementById("adminMessage");
-
-  message.textContent = "පරීක්ෂා කරමින්...";
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    message.textContent = "Login අසාර්ථකයි: " + error.message;
-    return;
-  }
-
-  message.textContent = "Admin Login සාර්ථකයි!";
-});
-</script>
-
 <!-- ADMIN LOGIN -->
 <section id="adminLogin" style="max-width:500px;margin:30px auto;padding:25px;background:#111b2b;border:1px solid #d9b45b;border-radius:14px;color:white;">
 <h2 style="color:#d9b45b;text-align:center;">Admin Login</h2>
