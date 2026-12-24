@@ -231,6 +231,19 @@ const message=`පරණ ටීවී කතා මහගෙදර - නව ඇ�
 window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
 }
 showSeries(series);
+</script> 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://ewililaidmqliyyencdr.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ik8_ZkktqIsfOIWTICfXgw_cSEeJle7";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+console.log("Supabase connected");
 </script>
 </body>
 </html>
