@@ -245,5 +245,26 @@ const supabaseClient = window.supabase.createClient(
 
 console.log("Supabase connected");
 </script>
+<script>
+document.getElementById("adminLoginButton").addEventListener("click", async function () {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminMessage");
+
+  message.textContent = "පරීක්ෂා කරමින්...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "Login අසාර්ථකයි: " + error.message;
+    return;
+  }
+
+  message.textContent = "Admin Login සාර්ථකයි!";
+});
+</script>
 </body>
 </html>
