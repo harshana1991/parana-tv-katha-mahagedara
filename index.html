@@ -254,9 +254,9 @@ document.getElementById("adminLoginButton").addEventListener("click", async func
 
   message.textContent = "පරීක්ෂා කරමින්...";
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
   });
 
   if (error) {
