@@ -280,5 +280,36 @@ document.getElementById("adminLoginButton").addEventListener("click", async func
 <p id="adminMessage"></p>
 </section>
 <!-- END ADMIN LOGIN -->
+<script>
+document.getElementById("adminLoginButton").addEventListener("click", async function () {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminMessage");
+
+  message.textContent = "පරීක්ෂා කරමින්...";
+
+  if (!window.supabase || !window.supabase.createClient) {
+    message.textContent = "Supabase සම්බන්ධතාවය නැහැ.";
+    return;
+  }
+
+  if (typeof supabaseClient === "undefined") {
+    message.textContent = "Supabase Client එක සකස් වී නැහැ.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "Login අසාර්ථකයි: " + error.message;
+    return;
+  }
+
+  message.textContent = "Login සාර්ථකයි!";
+});
+</script>
 </body>
 </html>
