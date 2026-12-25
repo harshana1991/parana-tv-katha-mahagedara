@@ -255,9 +255,10 @@ async function loadSavedSeries() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    console.log("Series Load Error:", error.message);
-    return;
-  }
+  document.getElementById("catalog").innerHTML =
+    "Series ලබාගැනීමේ දෝෂය: " + error.message;
+  return;
+}
 
   const savedSeries = data.map(s => ({
     name: s.title,
