@@ -361,5 +361,73 @@ Series එක Save කරන්න
 
 <p id="seriesSaveMessage"></p>
 <!-- END ADMIN DASHBOARD -->
+<script>
+document.getElementById("saveSeriesButton").addEventListener("click", async function () {
+
+  const message = document.getElementById("seriesSaveMessage");
+  const button = document.getElementById("saveSeriesButton");
+
+  const title = document.getElementById("seriesTitle").value.trim();
+
+  if (!title) {
+    message.textContent = "Series නම ඇතුළත් කරන්න.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Save කරමින්...";
+
+  try {
+    let posterUrl = null;
+    const poster = document.getElementById("seriesPoster").files[0];
+
+    if (poster) {
+      const filePath = Date.now() + "-" +
+        poster.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+      const { error: uploadError } =
+        await supabaseClient.storage
+          .from("series-posters")
+          .upload(filePath, poster);
+
+      if (uploadError) throw uploadError;
+
+      const { data: imageData } =
+        supabaseClient.storage
+          .from("series-posters")
+          .getPublicUrl(filePath);
+
+      posterUrl = imageData.publicUrl;
+    }
+
+    const { error } = await supabaseClient
+      .from("series")
+      .insert([{
+        title: title,
+        year: Number(document.getElementById("seriesYear").value) || null,
+        story: document.getElementById("seriesStory").value,
+        seasons: Number(document.getElementById("seriesSeasons").value) || 0,
+        episodes: Number(document.getElementById("seriesEpisodes").value) || 0,
+        dvd_count: Number(document.getElementById("seriesDvdCount").value) || 1,
+        quality: document.getElementById("seriesQuality").value,
+        poster_url: posterUrl,
+        dvd_price: Number(document.getElementById("seriesDvdPrice").value) || 0,
+        pen_price: Number(document.getElementById("seriesPenPrice").value) || 0,
+        hard_price: Number(document.getElementById("seriesHardPrice").value) || 0,
+        cloud_price: Number(document.getElementById("seriesCloudPrice").value) || 0,
+        published: true
+      }]);
+
+    if (error) throw error;
+
+    message.textContent = "Series එක සාර්ථකව Save වුණා!";
+
+  } catch (error) {
+    message.textContent = "දෝෂයක්: " + error.message;
+  }
+
+  button.disabled = false;
+});
+</script>
 </body>
 </html>
