@@ -303,5 +303,39 @@ if (isAdmin !== true) {
 message.textContent = "Admin අවසරය තහවුරුයි!";
 });
 </script>
+<!-- ADMIN DASHBOARD -->
+<section id="adminDashboard" style="display:none;max-width:800px;margin:30px auto;padding:25px;background:#111b2b;border:1px solid #d9b45b;border-radius:14px;color:white;">
+
+<h2 style="color:#d9b45b;text-align:center;">Admin Dashboard</h2>
+
+<p style="text-align:center;">පරණ ටීවී කතා මහගෙදර</p>
+
+<hr style="border-color:#d9b45b;">
+
+<h3>අලුත් TV Series එකක් එකතු කරන්න</h3>
+
+<label>Series නම</label>
+<input id="seriesTitle" type="text" placeholder="Series නම">
+
+<label>වර්ෂය</label>
+<input id="seriesYear" type="number" placeholder="1990">
+
+<label>කතා සාරාංශය</label>
+<textarea id="seriesStory" placeholder="කතාව පිළිබඳ විස්තර"></textarea>
+
+<label>Seasons ගණන</label>
+<input id="seriesSeasons" type="number" placeholder="1">
+
+<label>Episodes ගණන</label>
+<input id="seriesEpisodes" type="number" placeholder="20">
+
+<label>DVD ගණන</label>
+<input id="seriesDvdCount" type="number" min="1" max="25" placeholder="1">
+
+<label>Video Quality</label>
+<input id="seriesQuality" type="text" placeholder="720p / 1080p">
+
+</section>
+<!-- END ADMIN DASHBOARD -->
 </body>
 </html>
