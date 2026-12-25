@@ -275,8 +275,16 @@ async function loadSavedSeries() {
     poster: s.poster_url
   }));
 
-  showSeries(savedSeries.length ? savedSeries : series);
-}
+  const combinedSeries = [
+  ...savedSeries,
+  ...series.filter(old =>
+    !savedSeries.some(saved =>
+      saved.name.toLowerCase() === old.name.toLowerCase()
+    )
+  )
+];
+
+showSeries(combinedSeries);
 
 loadSavedSeries();
 </script>
