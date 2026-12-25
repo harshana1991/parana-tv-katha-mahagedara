@@ -287,7 +287,20 @@ document.getElementById("adminLoginButton").addEventListener("click", async func
     return;
   }
 
-  message.textContent = "Login සාර්ථකයි!";
+  const { data: isAdmin, error: adminError } =
+  await supabaseClient.rpc("is_admin");
+
+if (adminError) {
+  message.textContent = "Admin අවසරය පරීක්ෂා කළ නොහැක: " + adminError.message;
+  return;
+}
+
+if (isAdmin !== true) {
+  message.textContent = "ඔබට Admin අවසරය නැහැ.";
+  return;
+}
+
+message.textContent = "Admin අවසරය තහවුරුයි!";
 });
 </script>
 </body>
