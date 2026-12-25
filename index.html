@@ -284,7 +284,7 @@ async function loadSavedSeries() {
   )
 ];
 
-showSeries(combinedSeries);
+showSeries([...series, ...savedSeries]);
 
 loadSavedSeries();
 </script>
