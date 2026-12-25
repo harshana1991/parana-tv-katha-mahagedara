@@ -246,6 +246,39 @@ const supabaseClient = window.supabase.createClient(
 console.log("Supabase connected");
 document.getElementById("adminMessage").textContent = "Supabase සම්බන්ධයි";
 </script>
+<script>
+async function loadSavedSeries() {
+  const { data, error } = await supabaseClient
+    .from("series")
+    .select("*")
+    .eq("published", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.log("Series Load Error:", error.message);
+    return;
+  }
+
+  const savedSeries = data.map(s => ({
+    name: s.title,
+    year: s.year,
+    seasons: s.seasons,
+    episodes: s.episodes,
+    genre: "TV Series",
+    creator: "විමසන්න",
+    cast: "විමසන්න",
+    dvd: s.dvd_count,
+    size: "විමසන්න",
+    quality: s.quality,
+    description: s.story,
+    poster: s.poster_url
+  }));
+
+  showSeries(savedSeries.length ? savedSeries : series);
+}
+
+loadSavedSeries();
+</script>
 
 <!-- ADMIN LOGIN -->
 <section id="adminLogin" style="max-width:500px;margin:30px auto;padding:25px;background:#111b2b;border:1px solid #d9b45b;border-radius:14px;color:white;">
