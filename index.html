@@ -267,6 +267,7 @@ async function loadSavedSeries() {
 }
   alert("Supabase Series ගණන: " + data.length);
   const savedSeries = data.map(s => ({
+    id: s.id,
     name: s.title,
     year: s.year,
     seasons: s.seasons,
