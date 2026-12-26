@@ -504,6 +504,7 @@ if (editingId) {
   if (error) throw error;
 }
     message.textContent = "Series එක සාර්ථකව Save වුණා!";
+    await loadAdminSeries();
   } catch (error) {
     message.textContent = "දෝෂයක්: " + error.message;
   }
