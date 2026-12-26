@@ -259,7 +259,7 @@ async function loadSavedSeries() {
     "Series ලබාගැනීමේ දෝෂය: " + error.message;
   return;
 }
-
+  alert("Supabase Series ගණන: " + data.length);
   const savedSeries = data.map(s => ({
     name: s.title,
     year: s.year,
