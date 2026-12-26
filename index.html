@@ -460,9 +460,6 @@ document.getElementById("saveSeriesButton").addEventListener("click", async func
       posterUrl = imageData.publicUrl;
     }
 
-    const { error } = await supabaseClient
-      .from("series")
-      .insert([{
         const editingId = document.getElementById("editingSeriesId").value;
 
 const seriesData = {
@@ -509,9 +506,7 @@ if (editingId) {
       }]);
 
     if (error) throw error;
-
     message.textContent = "Series එක සාර්ථකව Save වුණා!";
-
   } catch (error) {
     message.textContent = "දෝෂයක්: " + error.message;
   }
