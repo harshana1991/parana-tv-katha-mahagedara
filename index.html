@@ -463,19 +463,49 @@ document.getElementById("saveSeriesButton").addEventListener("click", async func
     const { error } = await supabaseClient
       .from("series")
       .insert([{
-        title: title,
-        year: Number(document.getElementById("seriesYear").value) || null,
-        story: document.getElementById("seriesStory").value,
-        seasons: Number(document.getElementById("seriesSeasons").value) || 0,
-        episodes: Number(document.getElementById("seriesEpisodes").value) || 0,
-        dvd_count: Number(document.getElementById("seriesDvdCount").value) || 1,
-        quality: document.getElementById("seriesQuality").value,
-        poster_url: posterUrl,
-        dvd_price: Number(document.getElementById("seriesDvdPrice").value) || 0,
-        pen_price: Number(document.getElementById("seriesPenPrice").value) || 0,
-        hard_price: Number(document.getElementById("seriesHardPrice").value) || 0,
-        cloud_price: Number(document.getElementById("seriesCloudPrice").value) || 0,
-        published: true
+        const editingId = document.getElementById("editingSeriesId").value;
+
+const seriesData = {
+  title: title,
+  year: Number(document.getElementById("seriesYear").value),
+  story: document.getElementById("seriesStory").value,
+  seasons: Number(document.getElementById("seriesSeasons").value),
+  episodes: Number(document.getElementById("seriesEpisodes").value),
+  dvd_count: Number(document.getElementById("seriesDvdCount").value),
+  quality: document.getElementById("seriesQuality").value,
+  poster_url: posterUrl,
+  dvd_price: Number(document.getElementById("seriesDvdPrice").value),
+  pen_price: Number(document.getElementById("seriesPenPrice").value),
+  hard_price: Number(document.getElementById("seriesHardPrice").value),
+  cloud_price: Number(document.getElementById("seriesCloudPrice").value),
+  published: true
+};
+
+if (editingId) {
+  if (!poster) {
+    const { data: oldSeries, error: fetchError } = await supabaseClient
+      .from("series")
+      .select("poster_url")
+      .eq("id", editingId)
+      .single();
+
+    if (fetchError) throw fetchError;
+    seriesData.poster_url = oldSeries.poster_url;
+  }
+
+  const { error } = await supabaseClient
+    .from("series")
+    .update(seriesData)
+    .eq("id", editingId);
+
+  if (error) throw error;
+} else {
+  const { error } = await supabaseClient
+    .from("series")
+    .insert([seriesData]);
+
+  if (error) throw error;
+}
       }]);
 
     if (error) throw error;
