@@ -471,5 +471,49 @@ document.getElementById("saveSeriesButton").addEventListener("click", async func
   button.disabled = false;
 });
 </script>
+
+<section id="passwordResetBox" style="display:none; padding:25px; margin:20px auto; max-width:450px; background:#111b2b; color:white; border:1px solid #d9b45b; border-radius:12px;">
+  <h2>අලුත් Password එකක් සකසන්න</h2>
+  <input id="newPassword" type="password" placeholder="අලුත් Password එක" style="width:100%; padding:12px; margin:8px 0;">
+  <input id="confirmPassword" type="password" placeholder="Password එක නැවත ඇතුළත් කරන්න" style="width:100%; padding:12px; margin:8px 0;">
+  <button id="resetPasswordButton" style="padding:12px 20px; background:#d9b45b; border:0; border-radius:8px;">Password එක Save කරන්න</button>
+  <p id="resetPasswordMessage"></p>
+</section>
+
+<script>
+const resetBox = document.getElementById("passwordResetBox");
+const resetMessage = document.getElementById("resetPasswordMessage");
+
+if (window.location.hash.includes("type=recovery")) {
+  resetBox.style.display = "block";
+}
+
+document.getElementById("resetPasswordButton").addEventListener("click", async function () {
+  const password = document.getElementById("newPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (password.length < 6) {
+    resetMessage.textContent = "Password එක අඩුම තරමේ අකුරු 6ක් විය යුතුයි.";
+    return;
+  }
+
+  if (password !== confirm) {
+    resetMessage.textContent = "Password දෙක සමාන නැහැ.";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    resetMessage.textContent = "දෝෂයක්: " + error.message;
+  } else {
+    resetMessage.textContent = "Password එක සාර්ථකව වෙනස් කළා!";
+    resetBox.style.display = "none";
+  }
+});
+</script>
+
 </body>
 </html>
