@@ -489,7 +489,45 @@ document.getElementById("saveSeriesButton").addEventListener("click", async func
   button.disabled = false;
 });
 </script>
+<script>
+async function loadAdminSeries() {
+  const list = document.getElementById("adminSeriesList");
+  list.textContent = "Series ලබාගනිමින්...";
 
+  const { data, error } = await supabaseClient
+    .from("series")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "දෝෂයක්: " + error.message;
+    return;
+  }
+
+  list.innerHTML = "";
+
+  if (!data.length) {
+    list.textContent = "Series කිසිවක් නැහැ.";
+    return;
+  }
+
+  data.forEach(s => {
+    const item = document.createElement("div");
+    item.style.cssText =
+      "padding:12px;margin:10px 0;background:#24344b;border-radius:8px;";
+
+    const name = document.createElement("strong");
+    name.textContent = s.title + " (" + (s.year || "") + ")";
+
+    const status = document.createElement("p");
+    status.textContent = s.published ? "Published" : "Unpublished";
+
+    item.appendChild(name);
+    item.appendChild(status);
+    list.appendChild(item);
+  });
+}
+</script>
 <section id="passwordResetBox" style="display:none; padding:25px; margin:20px auto; max-width:450px; background:#111b2b; color:white; border:1px solid #d9b45b; border-radius:12px;">
   <h2>අලුත් Password එකක් සකසන්න</h2>
   <input id="newPassword" type="password" placeholder="අලුත් Password එක" style="width:100%; padding:12px; margin:8px 0;">
