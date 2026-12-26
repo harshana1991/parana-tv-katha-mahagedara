@@ -524,6 +524,30 @@ async function loadAdminSeries() {
 
     item.appendChild(name);
     item.appendChild(status);
+    const editButton = document.createElement("button");
+editButton.textContent = "විස්තර Edit කරන්න";
+editButton.type = "button";
+editButton.style.cssText =
+  "padding:10px;background:#d9b45b;border:0;border-radius:6px;margin-top:10px;";
+
+editButton.onclick = () => {
+  document.getElementById("editingSeriesId").value = s.id;
+  document.getElementById("seriesTitle").value = s.title || "";
+  document.getElementById("seriesYear").value = s.year || "";
+  document.getElementById("seriesStory").value = s.story || "";
+  document.getElementById("seriesSeasons").value = s.seasons || "";
+  document.getElementById("seriesEpisodes").value = s.episodes || "";
+  document.getElementById("seriesDvdCount").value = s.dvd_count || "";
+  document.getElementById("seriesQuality").value = s.quality || "";
+  document.getElementById("seriesDvdPrice").value = s.dvd_price || "";
+  document.getElementById("seriesPenPrice").value = s.pen_price || "";
+  document.getElementById("seriesHardPrice").value = s.hard_price || "";
+  document.getElementById("seriesCloudPrice").value = s.cloud_price || "";
+  document.getElementById("seriesSaveMessage").textContent =
+    "දැන් විස්තර වෙනස් කරගන්න.";
+};
+
+item.appendChild(editButton);
     list.appendChild(item);
   });
 }
