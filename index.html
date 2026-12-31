@@ -578,7 +578,33 @@ editButton.onclick = () => {
 };
 
 item.appendChild(editButton);
-    list.appendChild(item);
+  if (s.title === "BEASTMASTER" && !s.poster_url) {
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "මෙම Series එක මකන්න";
+  deleteButton.style.cssText =
+    "padding:10px;background:#c0392b;color:white;border:0;border-radius:6px;margin-top:10px;";
+
+  deleteButton.onclick = async () => {
+    if (!confirm("Poster නැති BEASTMASTER එක පමණක් මකන්නද?")) return;
+
+    const { error } = await supabaseClient
+      .from("series")
+      .delete()
+      .eq("id", s.id);
+
+    if (error) {
+      alert("මකා දැමීමට නොහැකි වුණා: " + error.message);
+      return;
+    }
+
+    await loadAdminSeries();
+    await loadSavedSeries();
+    alert("Series එක ඉවත් කළා.");
+  };
+
+ item.appendChild(deleteButton);
+}
+  list.appendChild(item);
   });
 }
 </script>
