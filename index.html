@@ -547,6 +547,13 @@ async function loadAdminSeries() {
 
     item.appendChild(name);
     item.appendChild(status);
+    
+    const posterStatus = document.createElement("p");
+posterStatus.textContent = s.poster_url
+  ? "Poster තියෙනවා"
+  : "Poster නැහැ";
+
+item.appendChild(posterStatus);
     const editButton = document.createElement("button");
 editButton.textContent = "විස්තර Edit කරන්න";
 editButton.type = "button";
